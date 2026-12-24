@@ -388,6 +388,18 @@ export function hexAppearsBeforeName(code) {
   return nameAt >= 0 && hexAt >= 0 && hexAt < nameAt
 }
 
+export function escapeScore(elapsedMs, length) {
+  const seconds = Math.max(1, elapsedMs / 1000)
+  const safeLength = Math.max(1, length)
+  const timePoints = Math.round(180000 / seconds)
+  const lengthPoints = Math.round(240000 / safeLength)
+  return {
+    timePoints,
+    lengthPoints,
+    total: timePoints + lengthPoints,
+  }
+}
+
 export function formatTime(ms) {
   const totalCs = Math.floor(ms / 10)
   const cs = totalCs % 100

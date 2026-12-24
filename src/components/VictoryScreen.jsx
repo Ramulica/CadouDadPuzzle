@@ -1,8 +1,10 @@
 import { DoorOpen } from 'lucide-react'
-import { formatTime } from '../game/constants'
+import { codeLength, escapeScore, formatTime } from '../game/constants'
 import RewardPoster from './RewardPoster'
 
-export default function VictoryScreen({ elapsedMs, onReset }) {
+export default function VictoryScreen({ elapsedMs, code, onReset }) {
+  const length = codeLength(code)
+  const score = escapeScore(elapsedMs, length)
   return (
     <div className="fixed inset-0 z-20 overflow-auto bg-black/80 p-4 backdrop-blur-sm">
       <div className="victory-card panel mx-auto w-full max-w-5xl rounded-2xl p-6 text-center md:p-8">
@@ -24,6 +26,35 @@ export default function VictoryScreen({ elapsedMs, onReset }) {
         <p className="font-mono-tech text-4xl text-emerald-300">
           {formatTime(elapsedMs)}
         </p>
+        <p className="mt-6 font-mono-tech text-sm tracking-widest text-amber-200/80">
+          SCOR FINAL
+        </p>
+        <p className="font-mono-tech text-5xl text-amber-200">
+          {score.total.toLocaleString('ro-RO')}
+        </p>
+        <p className="mt-3 text-sm text-emerald-50/75">
+          Scorul crește dacă termini mai repede și dacă parola e mai scurtă.
+        </p>
+        <div className="mt-4 grid gap-2 text-left sm:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+            <p className="font-mono-tech text-[11px] tracking-widest text-cyan-200/70">
+              PUNCTE TIMP
+            </p>
+            <p className="font-mono-tech text-2xl text-cyan-100">
+              {score.timePoints.toLocaleString('ro-RO')}
+            </p>
+            <p className="text-sm text-emerald-50/65">{formatTime(elapsedMs)}</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 px-4 py-3">
+            <p className="font-mono-tech text-[11px] tracking-widest text-cyan-200/70">
+              PUNCTE LUNGIME
+            </p>
+            <p className="font-mono-tech text-2xl text-cyan-100">
+              {score.lengthPoints.toLocaleString('ro-RO')}
+            </p>
+            <p className="text-sm text-emerald-50/65">{length} caractere</p>
+          </div>
+        </div>
         <RewardPoster />
         <button
           type="button"

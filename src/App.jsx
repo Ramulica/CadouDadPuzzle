@@ -77,6 +77,7 @@ export default function App() {
       {game.state.unlocked && (
         <VictoryScreen
           elapsedMs={game.state.elapsedMs}
+          code={game.state.code}
           onReset={() => {
             setPickerOn(false)
             setPickedHex('')
