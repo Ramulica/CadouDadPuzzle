@@ -53,14 +53,14 @@ function passwordRules() {
   return [
     {
       title: 'Observație inițială',
-      hint: `Observatie: codul se scrie fara diacritice. Minim ${MIN_CODE_LENGTH} caractere. Toate informatiile necesare sunt gasibile in aplicatie.`,
+      hint: 'Introduceti o parola de minim 6 caractere.',
       validate: (state) =>
         codeLength(state.code) >= MIN_CODE_LENGTH && !hasDiacritics(state.code),
     },
     {
-      title: 'Numele operatorului',
-      hint: 'Codul trebuie să conțină numele operatorului, cu toate literele mici. Numele se găsește în aplicație.',
-      validate: (state) => state.code.includes(OPERATOR_NAME),
+      title: 'Semnal Morse',
+      hint: 'Introduceti cuvantul transmis Morse.',
+      validate: (state) => normalizeCode(state.code).includes(MORSE_WORD),
     },
     {
       title: 'Safe word pentru alone time',
@@ -82,6 +82,7 @@ function passwordRules() {
         return base
       },
       validate: (state) => {
+        if (!state.code.includes(OPERATOR_NAME)) return true
         const colorsOk = colorsAppearBeforeName(state.code)
         if (!normalizeCode(state.code).includes(WIDGET_HEX)) return colorsOk
         return colorsOk && hexAppearsBeforeName(state.code)
@@ -108,12 +109,12 @@ function passwordRules() {
     },
     {
       title: 'Hex în parolă',
-      hint: 'Codul trebuie să conțină, fără diez, hexazul culorii widgetului CICLU URGENȚĂ. Folosește color picker-ul.',
+      hint: 'Codul trebuie să conțină, fără diez, hexazul culorii CICLU URGENȚĂ.',
       validate: (state) => normalizeCode(state.code).includes(WIDGET_HEX),
     },
     {
       title: 'Cifre în ordine',
-      hint: `Codul trebuie să conțină cel puțin ${MIN_DIGIT_COUNT} cifre. Toate cifrele din cod, inclusiv cele din hexazecimal, trebuie să apară în ordine crescătoare.`,
+      hint: `Codul trebuie să conțină cel puțin ${MIN_DIGIT_COUNT} cifre. Toate cifrele din cod trebuie să apară în ordine crescătoare.`,
       validate: (state) => digitsAscending(state.code),
     },
     {
@@ -241,7 +242,8 @@ function passwordRules() {
     {
       title: 'Finalul codului',
       hint: 'Codul trebuie să se termine cu numele operatorului.',
-      validate: (state) => state.code.endsWith(OPERATOR_NAME),
+      validate: (state) =>
+        !state.code.includes(OPERATOR_NAME) || state.code.endsWith(OPERATOR_NAME),
     },
     {
       title: 'Oglindirea majusculelor',
@@ -269,11 +271,6 @@ function passwordRules() {
       validate: (state) => hasKeyboardRun(state.code),
     },
     {
-      title: 'Semnal Morse',
-      hint: 'Apasă LED-ul din antet. Semnalul rulează o singură dată și clipește în cod Morse un cuvânt scurt de 3 litere fără litere duble. Deschide manualul din unelte, descifrează-l și include-l în cod.',
-      validate: (state) => normalizeCode(state.code).includes(MORSE_WORD),
-    },
-    {
       title: 'Cifrul Cezar',
       hint: 'Pe panou apare un cuvânt de control de 3 litere. Codul trebuie să conțină varianta lui criptată, mutând fiecare literă cu +1 poziție în alfabet.',
       validate: (state) => normalizeCode(state.code).includes(CAESAR_CIPHER),
@@ -292,6 +289,11 @@ function passwordRules() {
       title: 'Triplet de vocale',
       hint: 'Codul trebuie să conțină 3 vocale diferite una lângă alta.',
       validate: (state) => hasVowelTriplet(state.code),
+    },
+    {
+      title: 'Numele operatorului',
+      hint: 'Codul trebuie să conțină numele operatorului, cu toate literele mici.',
+      validate: (state) => state.code.includes(OPERATOR_NAME),
     },
   ]
 }

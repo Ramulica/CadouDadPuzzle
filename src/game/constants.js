@@ -33,7 +33,7 @@ export const MAX_DIGIT = 7
 export const MIN_DIGIT = 2
 export const EMAIL_MARK = '@'
 export const CURRENCY_MARK = '$'
-export const MORSE_WORD = 'lux'
+export const MORSE_WORD = 'red'
 export const CAESAR_WORD = 'pod'
 export const CAESAR_SHIFT = 1
 export const KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']
@@ -75,6 +75,7 @@ export const SWITCH_IDS = ['A', 'B', 'C', 'D']
 
 export const COLOR_WORDS = [
   'mov',
+  'red',
   'rosu',
   'roșu',
   'verde',
@@ -93,7 +94,7 @@ export const COLORS = [
   {
     id: 'red',
     label: 'ROȘU',
-    words: ['foc', 'rosu', 'roșu'],
+    words: ['foc', 'red', 'rosu', 'roșu'],
     hex: '#ff3b3b',
     glow: 'rgba(255, 59, 59, 0.55)',
     complement: 'green',

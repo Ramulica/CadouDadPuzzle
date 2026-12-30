@@ -173,7 +173,7 @@ export default function ControlPanel({
             COD DE ACCES
           </label>
           <p className="mb-2 text-sm text-emerald-100/70">
-            Observatie: codul se scrie fara diacritice. Toate informatiile necesare sunt gasibile in aplicatie.
+            Introduceti o parola de minim 6 caractere.
           </p>
           <input
             value={state.code}
