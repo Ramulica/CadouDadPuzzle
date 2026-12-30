@@ -343,22 +343,34 @@ export function colorWordsIn(code) {
   return COLOR_WORDS.filter((word) => haystack.includes(normalizeCode(word)))
 }
 
-export function spectrumColorsIn(code) {
-  const haystack = normalizeCode(code)
-  return COLORS.filter((color) =>
-    color.words.some((word) => haystack.includes(normalizeCode(word))),
-  )
-}
-
 export function pressureInSafeZone(pressure) {
   return pressure >= PRESSURE_MIN && pressure <= PRESSURE_MAX
 }
 
+export function firstSpectrumColor(code) {
+  const haystack = normalizeCode(code)
+  let found = null
+
+  for (const color of COLORS) {
+    for (const word of color.words) {
+      const needle = normalizeCode(word)
+      const idx = haystack.indexOf(needle)
+      if (idx === -1) continue
+      if (
+        found === null ||
+        idx < found.idx ||
+        (idx === found.idx && needle.length > found.needle.length)
+      ) {
+        found = { idx, needle, color }
+      }
+    }
+  }
+
+  return found?.color ?? null
+}
+
 export function requiredComplementId(code) {
-  if (normalizeCode(code).includes(FAVORITE_COLOR_WORD)) return 'amber'
-  const found = spectrumColorsIn(code)
-  if (found.length !== 1) return null
-  return found[0].complement
+  return firstSpectrumColor(code)?.complement ?? null
 }
 
 export function colorsAppearBeforeName(code) {

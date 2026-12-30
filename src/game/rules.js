@@ -314,7 +314,7 @@ function systemRules() {
     },
     {
       title: 'Spectru complementar',
-      hint: 'Lumina trebuie să fie culoarea complementară a culorii scrise în cod. Harta spectrului este pe panoul de becuri.',
+      hint: 'Lumina trebuie să fie culoarea complementară a primei culori introduse în parolă. Harta spectrului este pe panoul de becuri.',
       validate: (state) => state.color !== null && state.color === requiredComplementId(state.code),
     },
     {

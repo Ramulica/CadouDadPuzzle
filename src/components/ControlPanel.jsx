@@ -239,7 +239,7 @@ export default function ControlPanel({
 
         <Widget title="SPECTRU LUMINOS" icon={Zap} visible={revealedCount >= COLOR_RULE_ID}>
           <p className="mb-3 text-sm text-emerald-100/65">
-            Alege culoarea complementară a culorii scrise în cod.
+            Alege culoarea complementară a primei culori introduse în parolă.
           </p>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
             {COLORS.map((color) => {
