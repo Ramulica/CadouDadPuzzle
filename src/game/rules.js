@@ -58,9 +58,9 @@ function passwordRules() {
         codeLength(state.code) >= MIN_CODE_LENGTH && !hasDiacritics(state.code),
     },
     {
-      title: 'Semnal Morse',
-      hint: 'Introduceti cuvantul transmis Morse.',
-      validate: (state) => normalizeCode(state.code).includes(MORSE_WORD),
+      title: 'Numele operatorului',
+      hint: 'Codul trebuie să conțină numele operatorului, cu toate literele mici.',
+      validate: (state) => state.code.includes(OPERATOR_NAME),
     },
     {
       title: 'Safe word pentru alone time',
@@ -82,7 +82,6 @@ function passwordRules() {
         return base
       },
       validate: (state) => {
-        if (!state.code.includes(OPERATOR_NAME)) return true
         const colorsOk = colorsAppearBeforeName(state.code)
         if (!normalizeCode(state.code).includes(WIDGET_HEX)) return colorsOk
         return colorsOk && hexAppearsBeforeName(state.code)
@@ -242,8 +241,7 @@ function passwordRules() {
     {
       title: 'Finalul codului',
       hint: 'Codul trebuie să se termine cu numele operatorului.',
-      validate: (state) =>
-        !state.code.includes(OPERATOR_NAME) || state.code.endsWith(OPERATOR_NAME),
+      validate: (state) => state.code.endsWith(OPERATOR_NAME),
     },
     {
       title: 'Oglindirea majusculelor',
@@ -271,6 +269,11 @@ function passwordRules() {
       validate: (state) => hasKeyboardRun(state.code),
     },
     {
+      title: 'Semnal Morse',
+      hint: 'Introduceti cuvantul transmis Morse.',
+      validate: (state) => normalizeCode(state.code).includes(MORSE_WORD),
+    },
+    {
       title: 'Cifrul Cezar',
       hint: 'Pe panou apare un cuvânt de control de 3 litere. Codul trebuie să conțină varianta lui criptată, mutând fiecare literă cu +1 poziție în alfabet.',
       validate: (state) => normalizeCode(state.code).includes(CAESAR_CIPHER),
@@ -289,11 +292,6 @@ function passwordRules() {
       title: 'Triplet de vocale',
       hint: 'Codul trebuie să conțină 3 vocale diferite una lângă alta.',
       validate: (state) => hasVowelTriplet(state.code),
-    },
-    {
-      title: 'Numele operatorului',
-      hint: 'Codul trebuie să conțină numele operatorului, cu toate literele mici.',
-      validate: (state) => state.code.includes(OPERATOR_NAME),
     },
   ]
 }
